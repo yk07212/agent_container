@@ -51,11 +51,7 @@ A Podman container with Claude Code, Codex, OpenCode and uv. Mounts any folder a
 
 #### Put `agentbox.bat` on your `PATH` (Windows)
 
-1. Add the folder that contains `agentbox.bat` to your **user** `PATH` (no admin needed). In PowerShell, from that folder:
-   ```
-   setx PATH "$env:PATH;$PWD"
-   ```
-   (Or replace `$PWD` with the full folder path.) Via the GUI: Start → "Edit environment variables for your account" → select `Path` → Edit → New → enter that folder → OK.
+1. Via the GUI: Start → "Edit environment variables for your account" → select `Path` → Edit → New → enter that folder → OK.
 2. Open a **new** terminal (existing ones keep the old `PATH`) and check it works:
    ```
    where agentbox.bat
@@ -82,3 +78,4 @@ Inside the container: `claude`, `codex login --device-auth`, `opencode auth logi
 - Update tools: `podman build --no-cache -t agentbox -f Containerfile .`
 - Reset logins: `podman volume rm agentbox-state`
 - If `opencode` crashes, give Podman more RAM: `podman machine stop && podman machine set --memory 6144 && podman machine start`
+- If you find "Enter" does not work for the chat in **opencode**, you might have to do /update
